@@ -1,0 +1,804 @@
+/* Custom Properties */
+:root {
+    --color-brick-red: #8B3A2C; /* Merah Bata Khas Madura */
+    --color-white: #ffffff;
+    --color-black: #1a1a1a;
+    --color-light-gray: #f4f4f4;
+    --color-text-dark: #333333;
+    --font-primary: 'Poppins', sans-serif;
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-white);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-brick-red);
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.dark-bg {
+    background-color: var(--color-black);
+    color: var(--color-white);
+}
+
+.white-bg {
+    background-color: var(--color-white);
+    color: var(--color-text-dark);
+}
+
+.white-text {
+    color: var(--color-white);
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: var(--color-brick-red);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 2.8rem;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.dark-bg .section-subtitle {
+    color: #aaa;
+}
+
+.quote {
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.95rem;
+    margin-top: 10px;
+}
+
+/* Header / Navbar */
+header {
+    background-color: var(--color-white);
+    color: var(--color-black);
+    padding: 15px 0;
+    border-bottom: 2px solid var(--color-light-gray);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-brick-red);
+}
+
+.logo strong {
+    color: var(--color-black);
+}
+
+nav a {
+    margin-left: 25px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    transition: color 0.3s, border-bottom 0.3s;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    color: var(--color-brick-red);
+    border-bottom: 2px solid var(--color-brick-red);
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-black);
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* Hero Section */
+.hero {
+    /* Gunakan <img class="hero-bg"> di HTML sebagai layer gambar full-bleed.
+       Menjaga img sebagai sumber gambar memudahkan fallback dan aksesibilitas. */
+    min-height: 60vh;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--color-white);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Placeholder for image from  */
+.hero:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Overlay gelap */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Hero image used inside markup (<img class="hero-bg">) */
+.hero .hero-bg,
+.hero-bg {
+    position: absolute;
+    inset: 0; /* shorthand for top:0; right:0; bottom:0; left:0; */
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* memotong gambar agar terisi tanpa distorsi */
+    object-position: center;
+    display: block;
+    z-index: 0;
+}
+
+/* General image rules for card images to keep aspect ratio and fill their boxes */
+.card-image {
+    width: 100%;
+    display: block;
+    height: 200px; /* default card image height */
+    object-fit: cover; /* menjaga proporsi dan memotong bagian berlebih */
+    object-position: center;
+}
+
+.card-image.small {
+    height: 150px;
+}
+
+.card-image.large {
+    height: 350px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Pada area pakaian/adat: biarkan gambar mengisi lebar kolom dan menyesuaikan tinggi secara proporsional */
+.pakaian-image .card-image.large {
+    height: auto;
+    max-height: 450px;
+    width: 100%;
+}
+
+/* Fallback: semua gambar tidak melebihi lebar kotak induk */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    margin-bottom: 30px;
+}
+
+.hero-content h1 strong {
+    color: var(--color-brick-red);
+}
+
+/* Improve hero text contrast and avoid color clash */
+.hero-content p {
+    color: rgba(255,255,255,0.92); /* soft white for subtitle */
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.hero-content h2 {
+    color: rgba(255,255,255,0.98);
+    text-shadow: 0 3px 12px rgba(0,0,0,0.65);
+}
+
+.hero-content h1 {
+    color: var(--color-white);
+    text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+}
+
+.hero-content h1 strong {
+    /* Keep the brick-red accent but make it more subtle against the overlay */
+    color: var(--color-brick-red);
+    background: rgba(255,255,255,0.04);
+    padding: 0 6px;
+    border-radius: 4px;
+}
+
+/* Make hero button stand out but remain readable */
+.hero .btn {
+    background-color: var(--color-brick-red);
+    color: var(--color-white);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--color-brick-red);
+    color: var(--color-white);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.3s;
+    border: 2px solid var(--color-brick-red);
+}
+
+.btn:hover {
+    background-color: var(--color-black);
+    border-color: var(--color-white);
+    transform: translateY(-3px);
+}
+
+/* Card Grid Styles */
+.card-grid {
+    display: grid;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.food-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.art-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.food-card, .art-card {
+    background-color: var(--color-light-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.food-card:hover, .art-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.food-card h3, .art-card h3 {
+    color: var(--color-brick-red);
+    margin-bottom: 10px;
+}
+
+.food-card p, .art-card p {
+    font-size: 0.95rem;
+}
+
+.food-card > *, .art-card > * {
+    padding: 15px;
+}
+
+/* Image Placeholder for Cards */
+.card-image-placeholder {
+    height: 200px;
+    background-color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-black);
+    font-weight: 600;
+    overflow: hidden;
+}
+
+.card-image-placeholder.small {
+    height: 150px;
+}
+
+.card-image-placeholder.large {
+    height: 350px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    background-color: #aaa;
+}
+
+
+/* Pakaian Adat Section */
+.pakaian-content {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.pakaian-text {
+    flex: 1;
+    font-size: 1.1rem;
+}
+
+.pakaian-text p {
+    margin-bottom: 20px;
+}
+
+.pakaian-text ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.pakaian-text li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.pakaian-text li::before {
+    content: "•";
+    color: var(--color-brick-red);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.pakaian-image {
+    flex: 1;
+}
+
+/* Pekerjaan Section */
+.job-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    text-align: center;
+}
+
+.job-item {
+    flex-basis: 180px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: var(--color-black);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.job-item:hover {
+    background-color: #2c2c2c;
+    transform: translateY(-5px);
+}
+
+.job-item i {
+    font-size: 3rem;
+    color: var(--color-brick-red);
+    margin-bottom: 15px;
+}
+
+.job-item h4 {
+    font-size: 1.2rem;
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+.job-item p {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* Kebiasaan Daerah */
+.custom-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.story-card {
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.story-card.brick-bg {
+    background-color: var(--color-brick-red);
+    color: var(--color-white);
+}
+
+.story-card.white-bg {
+    background-color: var(--color-white);
+    border: 2px solid var(--color-brick-red);
+}
+
+.story-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 5px;
+}
+
+.story-card.white-bg h3 {
+    color: var(--color-brick-red);
+    border-bottom-color: rgba(139, 58, 44, 0.3);
+}
+
+/* Nilai Lokal Section */
+.value-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.value-item {
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #2c2c2c;
+    border: 1px solid var(--color-brick-red);
+}
+
+.value-item i {
+    font-size: 2.5rem;
+    color: var(--color-white);
+    margin-bottom: 15px;
+}
+
+.value-item h4 {
+    color: var(--color-brick-red);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.value-item p {
+    color: #ccc;
+}
+
+/* Kesimpulan */
+.final-conclusion {
+    text-align: center;
+}
+
+.final-conclusion p {
+    max-width: 900px;
+    margin: 20px auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-links a {
+    color: var(--color-white);
+    font-size: 1.5rem;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--color-brick-red);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 1000px) {
+    .pakaian-content {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+    .pakaian-text ul {
+        text-align: left;
+        margin: 0 auto;
+        max-width: 400px;
+    }
+    .pakaian-image {
+        order: -1;
+    }
+    .card-image-placeholder.large {
+        height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .hero {
+        height: 60vh;
+    }
+
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content h1 {
+        font-size: 3.5rem;
+    }
+
+    /* Navbar Responsiveness */
+    nav {
+        position: absolute;
+        top: 67px; /* Di bawah header */
+        left: 0;
+        width: 100%;
+        background-color: var(--color-black);
+        flex-direction: column;
+        display: none;
+        padding: 20px 0;
+        box-shadow: 0 8px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    nav a {
+        margin: 10px 0;
+        padding: 10px 20px;
+        width: 100%;
+        text-align: center;
+        color: var(--color-white);
+        border-bottom: none;
+    }
+
+    nav a:hover {
+        background-color: var(--color-brick-red);
+        border-bottom: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Grid Layouts */
+    .custom-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .value-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    footer .container {
+        flex-direction: column;
+    }
+
+    footer p {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .value-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================
+   Modern Animations & Micro-interactions
+   - reveal on scroll
+   - card 3D hover
+   - button shimmer
+   - subtle hero image parallax/zoom
+   ========================== */
+
+:root {
+    --anim-fast: 300ms;
+    --anim-medium: 700ms;
+    --anim-slow: 1200ms;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --anim-medium: 1ms;
+        --anim-fast: 1ms;
+        --anim-slow: 1ms;
+    }
+}
+
+/* Reveal on-scroll base */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px) scale(0.995);
+    transition: opacity var(--anim-medium) cubic-bezier(.16,.8,.29,1), transform var(--anim-medium) cubic-bezier(.16,.8,.29,1);
+    will-change: transform, opacity;
+}
+
+.reveal.in-view {
+    opacity: 1;
+    transform: none;
+}
+
+/* Stagger hero children for a modern entrance */
+.hero-content > * {
+    transition-delay: 0ms; /* overridden by inline style set by script for nice stagger */
+}
+
+/* Card hover: subtle 3D lift + image zoom */
+.card-grid {
+    perspective: 1200px;
+}
+
+.food-card, .art-card {
+    transform-origin: center;
+    backface-visibility: hidden;
+}
+
+.food-card:hover, .art-card:hover {
+    transform: translateY(-12px) rotateX(4deg) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.food-card:hover .card-image,
+.art-card:hover .card-image {
+    transform: scale(1.08) translateZ(0);
+}
+
+.card-image {
+    transition: transform var(--anim-medium) cubic-bezier(.2,.9,.3,1);
+}
+
+/* Hero subtle zoom and gentle float */
+.hero-bg {
+    transition: transform 14s ease-in-out;
+    transform-origin: center;
+}
+
+.hero:hover .hero-bg {
+    transform: scale(1.06) translateY(-2%);
+}
+
+/* Button shimmer + micro-shadow */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -30%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.25) 50%, rgba(255,255,255,0.08) 100%);
+    transform: rotate(25deg);
+    filter: blur(8px);
+    opacity: 0;
+    transition: opacity 300ms ease, transform 600ms ease;
+}
+
+.btn:hover::before {
+    opacity: 1;
+    transform: translateX(220%) rotate(25deg);
+}
+
+.btn {
+    transition: transform var(--anim-fast) ease, box-shadow var(--anim-fast) ease;
+}
+
+.btn:active {
+    transform: translateY(2px) scale(0.995);
+}
+
+/* small polish for reveal elements: slight blur-to-sharp */
+.reveal::after {
+    content: '';
+    display: block;
+}
+
+/* utility: make sure images animate smoothly */
+img { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+
+/* Ripple click effect for buttons */
+.btn {
+    --ripple-duration: 600ms;
+}
+
+.btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: rgba(255,255,255,0.35);
+    animation: ripple var(--ripple-duration) linear;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(16);
+        opacity: 0;
+    }
+}
+
+/* Smooth scroll fallback (for browsers without CSS scroll-behavior) */
+html {
+    scroll-behavior: smooth;
+}
